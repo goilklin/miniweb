@@ -1,0 +1,79 @@
+
+/* Réinitialisation de certains paramètres par défaut */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Style général de la page */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* En-tête */
+header {
+    background-color: #263b5e;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+/* Contenu principal */
+main {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Sections */
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+section h2 {
+    color: #263b5e;
+    margin-bottom: 15px;
+}
+
+section ul {
+    padding-left: 25px;
+}
+
+/* Bouton */
+button {
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1c5b8b;
+}
+
+.bouton-frontend {
+    background-color: blue;
+    color: white;
+}
+
+.bouton-js {
+    background-color: rgb(136, 122, 0);
+    color: white;
+}
+
+.bouton-java {
+    background-color: red;
+    color: white;
+}
+    

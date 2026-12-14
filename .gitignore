@@ -1,0 +1,16 @@
+# Fichiers Java compilés
+backend/out/
+*.class
+
+# Fichiers contenant des secrets
+.env
+.env.*
+!.env.example
+
+# Fichiers temporaires
+*.log
+*.tmp
+
+# Fichiers système
+.DS_Store
+Thumbs.db
