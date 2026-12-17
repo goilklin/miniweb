@@ -6,8 +6,11 @@ import java.sql.SQLException;
 
 public class DatabaseConnection {
 
+    private static final String HOST =
+    System.getenv().getOrDefault("MYSQL_HOST", "localhost");
+
     private static final String URL =
-        "jdbc:mysql://localhost:3306/miniweb";
+    "jdbc:mysql://" + HOST + ":3306/miniweb";
 
     private static final String USER =
         System.getenv("MYSQL_USER");
