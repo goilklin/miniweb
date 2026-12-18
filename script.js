@@ -17,7 +17,7 @@ boutonJava.addEventListener("click", async () => {
     try {
 
         // Envoi d'une requête HTTP au backend Java
-        const response = await fetch("/api/reponse");;
+        const response = await fetch("/api/reponse");
 
         // Vérification du statut HTTP
         if (!response.ok) {
