@@ -63,3 +63,16 @@ Dans mon docker compose :
 - Un réseau Docker privé pour les communications entre services.
 - Un volume persistant pour les données MySQL.
 - Un fichier .env pour isoler les secrets de la configuration versionnée.
+
+----------------------------------------------------------------------------------------------------------------
+
+feuille de route pour la suite : 
+
+1	Sécurité Docker : Utilisateurs non-root, privilèges minimaux
+2	Healthchecks : Surveiller les trois services
+3	Logs : Faciliter le diagnostic
+4	Ressources : CPU, mémoire et redémarrage
+5	Images Docker : Optimisation et versionnage
+6	Sauvegardes MySQL : Backup et restauration
+7	CI/CD : Automatisation avec GitHub Actions
+8	Déploiement cloud : AWS ou GCP
