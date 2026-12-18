@@ -6,3 +6,32 @@ On lance le serveur sur un terminal avec : java --add-modules jdk.httpserver -cp
 On vérifie que tout marche avec :  ss -ltnp | grep 8080 ET curl.exe -i http://127.0.0.1:8080/api/reponse (windows Powershell, projet fait avec WSL)
 
 
+Trois conteneurs
+Frontend
+
+Nginx
+Port 8000
+
+
+Backend
+
+Java
+Port 8080
+
+
+Database
+
+MySQL
+Port 3306
+
+
+
+Network Docker, Port publié 8000 : 
+Nginx
+(Frontend)
+
+Java
+Alias : backend
+
+MySQL
+Nom réseau : mysql
