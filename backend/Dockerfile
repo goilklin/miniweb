@@ -1,7 +1,6 @@
 
-# ==========================================
-# Stage 1 : Compilation de l'application
-# ==========================================
+# ------------ Compilation de l'application ------------
+
 FROM eclipse-temurin:21-jdk AS build
 
 WORKDIR /app
@@ -17,9 +16,9 @@ RUN javac --add-modules jdk.httpserver \
     $(find src -name "*.java")
 
 
-# ==========================================
-# Stage 2 : Exécution de l'application
-# ==========================================
+
+# ---------- Exécution de l'application -----------
+
 FROM eclipse-temurin:21-jre
 
 WORKDIR /app
@@ -27,6 +26,17 @@ WORKDIR /app
 # Récupération des fichiers compilés et du driver JDBC
 COPY --from=build /app/out ./out
 COPY --from=build /app/lib ./lib
+
+# Création d'un utilisateur et groupe sans privilèges root
+RUN groupadd --system appgroup \
+    && useradd --system \
+       --gid appgroup \
+       --no-create-home \
+       --shell /usr/sbin/nologin \
+       appuser
+
+# Exécution de Java avec cet utilisateur
+USER appuser:appgroup
 
 # Port HTTP utilisé par le backend
 EXPOSE 8080

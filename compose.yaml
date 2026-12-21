@@ -22,6 +22,10 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     environment:
       MYSQL_HOST: mysql
       MYSQL_USER: ${MYSQL_USER}

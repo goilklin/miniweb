@@ -69,7 +69,25 @@ Dans mon docker compose :
 feuille de route pour la suite : 
 
 1	Sécurité Docker : Utilisateurs non-root, privilèges minimaux
+
+Avec Docker inspect et Docker top, on vérifie les utilisateurs ayant les permissions pour chaque conteneur.
+Le backend Java est exécuté en utilisateur root, ce qu'il faut changer.
+On modifie les dockerfile afin de créer un utilisateur non-root et de l'utiliser pour exécuter le backend Java.
+
+- Nouveau user dans le Dockerfile backend
+- reconstruction de l'image java uniquement : docker compose build backend
+- redemarrage du conteneur backend uniquement : docker compose up -d --no-deps backend 
+- verification : docker compose exec backend whoami
+- modifier les privilèges Linux du backend dans le Compose.yaml (protection supplémentaire)
+- On recrée pour finir le conteneur backend avec : docker compose up -d --no-deps backend
+
+Avec ça, on a un backend Java qui tourne avec un utilisateur non-root, ce qui est une bonne pratique de sécurité. Le processus applicatif peut utiliser 
+son code mais pas le réécrire, et les modifications concentrées sur le backend n'ont pas eu d'impact sur les autres conteneurs.
+
+
 2	Healthchecks : Surveiller les trois services
+
+
 3	Logs : Faciliter le diagnostic
 4	Ressources : CPU, mémoire et redémarrage
 5	Images Docker : Optimisation et versionnage
