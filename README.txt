@@ -68,7 +68,14 @@ Dans mon docker compose :
 
 feuille de route pour la suite : 
 
-1	Sécurité Docker : Utilisateurs non-root, privilèges minimaux
+1 - Sécurité Docker : Utilisateurs non-root, privilèges minimaux
+2 - Healthchecks : Surveiller les trois services
+3 - CI/CD : Automatisation avec GitHub Actions
+4 - Déploiement cloud : AWS ou GCP
+
+
+1 - Sécurité Docker : Utilisateurs non-root, privilèges minimaux
+
 
 Avec Docker inspect et Docker top, on vérifie les utilisateurs ayant les permissions pour chaque conteneur.
 Le backend Java est exécuté en utilisateur root, ce qu'il faut changer.
@@ -86,12 +93,29 @@ son code mais pas le réécrire, et les modifications concentrées sur le backen
 
 Idem frontend Nginx, on fait attention aux ports d'écoute et aux privilèges (processus maître).
 
-2	Healthchecks : Surveiller les trois services
+
+2 - Healthchecks : Surveiller les trois services
 
 
-3	Logs : Faciliter le diagnostic
-4	Ressources : CPU, mémoire et redémarrage
-5	Images Docker : Optimisation et versionnage
-6	Sauvegardes MySQL : Backup et restauration
-7	CI/CD : Automatisation avec GitHub Actions
-8	Déploiement cloud : AWS ou GCP
+On vérifie que les applications contenues dans chaque conteneur soit healthy pour différencier un conteneur qui tourne mais dont l'application est plantée.
+
+MySQL est déjà surveillé : 
+- Vérification toutes les 5 secondes.
+- Délai maximal de 5 secondes
+- Période de démarrage de 30 secondes
+- 20 tentatives avant de déclarer le service en échec
+
+On ajoute des healthchecks similaires pour le backend et le frontend dans le fichier compose.yaml .
+
+PARTIES OPTIONELLES (POUR PLUS TARD)
+- Logs : Faciliter le diagnostic
+- Ressources : CPU, mémoire et redémarrage
+- Images Docker : Optimisation et versionnage
+- Sauvegardes MySQL : Backup et restauration
+
+
+3 - CI/CD : Automatisation avec GitHub Actions
+
+
+
+4 - Déploiement cloud : AWS ou GCP
