@@ -72,6 +72,7 @@ feuille de route pour la suite :
 2 - Healthchecks : Surveiller les trois services
 3 - CI/CD : Automatisation avec GitHub Actions
 4 - Déploiement cloud : AWS ou GCP
+5 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
 
 
 1 - Sécurité Docker : Utilisateurs non-root, privilèges minimaux
@@ -116,6 +117,15 @@ PARTIES OPTIONELLES (POUR PLUS TARD)
 
 3 - CI/CD : Automatisation avec GitHub Actions
 
+CI : 
+
+Déclenchement à chaque push sur main et à chaque pull request vers main.
+
+-> Récupération du dépôt.
+-> Préparation des variables d'environnement fictives.
+-> Vérification de la configuration Docker Compose.
+-> Construction de l'image backend (et compilation Java).
+-> Construction de l'image frontend.
 
 
 4 - Déploiement cloud : AWS ou GCP
