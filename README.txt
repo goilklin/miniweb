@@ -84,6 +84,7 @@ On modifie les dockerfile afin de créer un utilisateur non-root et de l'utilise
 Avec ça, on a un backend Java qui tourne avec un utilisateur non-root, ce qui est une bonne pratique de sécurité. Le processus applicatif peut utiliser 
 son code mais pas le réécrire, et les modifications concentrées sur le backend n'ont pas eu d'impact sur les autres conteneurs.
 
+Idem frontend Nginx, on fait attention aux ports d'écoute et aux privilèges (processus maître).
 
 2	Healthchecks : Surveiller les trois services
 

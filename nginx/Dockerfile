@@ -1,14 +1,10 @@
-# Image officielle Nginx
-FROM nginx:alpine
+FROM nginxinc/nginx-unprivileged:alpine
 
-# Suppression de la configuration par défaut
-RUN rm /etc/nginx/conf.d/default.conf
-
-# Copie de notre configuration personnalisée
+# Copie de la configuration Nginx
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 
 # Copie des fichiers frontend
 COPY index.html script.js style.css /usr/share/nginx/html/
 
-# Port HTTP
-EXPOSE 80
+# Port HTTP non privilégié (port d'écoute interne)
+EXPOSE 8080

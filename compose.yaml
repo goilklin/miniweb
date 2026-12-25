@@ -40,7 +40,7 @@ services:
       dockerfile: nginx/Dockerfile
     restart: unless-stopped
     ports:
-      - "8000:80"
+      - "8000:8080" #Port 8000 machine, 8080 conteneur
     depends_on:
       - backend
 
