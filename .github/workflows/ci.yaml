@@ -1,0 +1,36 @@
+name: Miniweb CI
+
+# Déclenchement du workflow
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+# Permissions minimales nécessaires
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and validate
+    runs-on: ubuntu-latest
+
+    steps:
+      # Récupération du dépôt
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Utilisation de variables fictives pour la CI
+      - name: Prepare environment
+        run: cp .env.example .env
+
+      # Vérification de la configuration Compose
+      - name: Validate Docker Compose
+        run: docker compose config --quiet
+
+      # Construction des images Docker
+      - name: Build Docker images
+        run: docker compose build backend frontend
