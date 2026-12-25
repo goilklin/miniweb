@@ -34,3 +34,27 @@ jobs:
       # Construction des images Docker
       - name: Build Docker images
         run: docker compose build backend frontend
+
+
+      # Démarrage des trois services
+      - name: Start application
+        run: docker compose up -d --wait --wait-timeout 120
+
+      # Tests HTTP du frontend et de l'API
+      - name: Test application
+        run: |
+          echo "=== Test du frontend ==="
+          curl --fail http://localhost:8000/
+
+          echo
+          echo "=== Test de l'API ==="
+          response=$(curl --fail http://localhost:8000/api/reponse)
+
+          echo "$response"
+
+          echo "$response" | grep -q '"message"'
+
+      # Nettoyage après les tests
+      - name: Stop application
+        if: always()
+        run: docker compose down
