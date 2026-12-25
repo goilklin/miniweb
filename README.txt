@@ -126,6 +126,6 @@ Déclenchement à chaque push sur main et à chaque pull request vers main.
 -> Vérification de la configuration Docker Compose.
 -> Construction de l'image backend (et compilation Java).
 -> Construction de l'image frontend.
-
+-> Verification d'execution correcte.
 
 4 - Déploiement cloud : AWS ou GCP
