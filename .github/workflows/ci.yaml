@@ -35,6 +35,9 @@ jobs:
       - name: Build Docker images
         run: docker compose build backend frontend
 
+      # Création du volume externe sur le runner CI
+      - name: Create CI database volume
+        run: docker volume create minimweb-mysql-data
 
       # Démarrage des trois services
       - name: Start application
