@@ -23,7 +23,7 @@ Feuille de route globale :
 Breve description de l'application et son fonctionnement (point de départ du projet, création de l'environnement de travail) :
 
 Pour intitialiser ce projet, il faut une base de données MySQL "miniweb" avec un utilisateur "miniweb_app'@'localhost" et un mot de passe.
-Le Main va se connecter à la DB MySQL et lancer HTTPServerConnection qui va choisir au hasard une ligne de la base de données et la renvoyer 
+Le Main.java du backend va se connecter à la DB MySQL et lancer HTTPServerConnection.java qui va choisir au hasard une ligne de la base de données et la renvoyer 
 comme réponse à la requête HTTP faite au backend lorsqu'on clique sur le bouton "Backend" du html. La requête SQL est faite avc ReponseDAO.java. 
 
 On compile avec : javac --add-modules jdk.httpserver -cp "lib/*" -d out $(find src -name "*.java")
