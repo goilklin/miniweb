@@ -1,12 +1,9 @@
-Ce projet est un exemple censé représenter les étapes principales du DevOps, de la création d'une application web sans framework en local à sa conteneurisation 
-avec Docker, son déploiement sur un serveur distant et sa mise en production avec Docker Compose, le tout en respectant les bonnes pratiques DevOps (sécurité,
-Healthcheck, Diagnostics, backups, CI/CD)
+Ce projet est un exemple ayant pour but à terme de représenter les différentes pratiques du DevOps.
+De la création d'une application web sans framework en local à sa conteneurisation avec Docker, son déploiement sur un serveur distant et sa mise en production, le tout en respectant les bonnes pratiques DevOps (sécurité, Healthcheck, Diagnostics, backups, CI/CD, cloud)
 
-Les étapes du projet seront retrouvées dans ce README, mais les fichiers ne correspondront qu'a l'état final du projet. 
+Les étapes du projet seront retrouvées dans ce README, mais les fichiers ne correspondront qu'a l'état actuel du projet. 
 
-Etapes couvertes : conteneurisation, réseau, reverse proxy, orchestration Compose et persistance MySQL.
-
-l'application est composée d'un frontend (Nginx), d'un backend (Java) et d'une base de données (MySQL).
+l'application web de départ est composée d'un frontend (Nginx), d'un backend (Java) et d'une base de données (MySQL).
 
 Feuille de route globale : 
 
