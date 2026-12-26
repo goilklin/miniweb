@@ -8,9 +8,24 @@ Etapes couvertes : conteneurisation, réseau, reverse proxy, orchestration Compo
 
 l'application est composée d'un frontend (Nginx), d'un backend (Java) et d'une base de données (MySQL).
 
+Feuille de route globale : 
+
+1 - Création d'une application web basique sans framework comme environnement de travail initial (HTML, CSS, JS, Java, MySQL).
+2 - Conteneurisation simple : Docker, Dockerfile, réseau, reverse proxy, persistance MySQL.
+3 - Orchestration avec Docker Compose : multi-conteneurs, réseau privé, volume persistant, fichier .env pour les secrets.
+4 - Sécurité Docker : Utilisateurs non-root, privilèges minimaux
+5 - Healthchecks : Surveiller les trois services
+6 - CI/CD : Automatisation avec GitHub Actions
+7 - Déploiement cloud : AWS ou GCP
+8 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
+
 ---------------------------------------------------------------------------------------------------------------
 
-Pour commencer ce projet, il faut une base de données MySQL "miniweb" avec un utilisateur "miniweb_app'@'localhost" et un mot de passe.
+1 - Création d'une application web basique sans framework comme environnement de travail initial (HTML, CSS, JS, Java, MySQL).
+
+Breve description de l'application et son fonctionnement (point de départ du projet, création de l'environnement de travail) :
+
+Pour intitialiser ce projet, il faut une base de données MySQL "miniweb" avec un utilisateur "miniweb_app'@'localhost" et un mot de passe.
 Le Main va se connecter à la DB MySQL et lancer HTTPServerConnection qui va choisir au hasard une ligne de la base de données et la renvoyer 
 comme réponse à la requête HTTP faite au backend lorsqu'on clique sur le bouton "Backend" du html. La requête SQL est faite avc ReponseDAO.java. 
 
@@ -20,39 +35,32 @@ On vérifie que tout marche avec :  ss -ltnp | grep 8080 ET curl.exe -i http://1
 
 ---------------------------------------------------------------------------------------------------------------
 
-Partie Docker pour préparer le Compose :
+2 - Conteneurisation simple : Docker, Dockerfile, réseau, reverse proxy, persistance MySQL.
 
-Trois conteneurs
-Frontend
+Partie Docker simple pour préparer le Compose :
 
-Nginx
-Port 8000
+Trois conteneurs : 
 
+- Frontend
+-> Nginx Port 8000
 
-Backend
+- Backend
+-> Java Port 8080
 
-Java
-Port 8080
-
-
-Database
-
-MySQL
-Port 3306
+- Database
+-> MySQL Port 3306
 
 
 
-Network Docker, Port publié 8000 : 
-Nginx
-(Frontend)
+Network Docker : Port publié 8000 : Nginx (Frontend)
 
-Java
-Alias : backend
+Java Alias : backend
 
-MySQL
-Nom réseau : mysql
+MySQL Nom réseau : mysql
 
 ---------------------------------------------------------------------------------------------------------------
+
+3 - Orchestration avec Docker Compose : multi-conteneurs, réseau privé, volume persistant, fichier .env pour les secrets.
 
 Une fois le Docker Compose créé, Les conteneurs précédents sont arrêtés afin que tout tourne via Docker Compose. 
 
@@ -66,16 +74,17 @@ Dans mon docker compose :
 
 ----------------------------------------------------------------------------------------------------------------
 
-feuille de route pour la suite : 
+Rappel - feuille de route pour la suite : 
 
-1 - Sécurité Docker : Utilisateurs non-root, privilèges minimaux
-2 - Healthchecks : Surveiller les trois services
-3 - CI/CD : Automatisation avec GitHub Actions
-4 - Déploiement cloud : AWS ou GCP
-5 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
+4 - Sécurité Docker : Utilisateurs non-root, privilèges minimaux
+5 - Healthchecks : Surveiller les trois services
+6 - CI/CD : Automatisation avec GitHub Actions
+7 - Déploiement cloud : AWS ou GCP
+8 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
 
+----------------------------------------------------------------------------------------------------------------
 
-1 - Sécurité Docker : Utilisateurs non-root, privilèges minimaux
+4 - Sécurité Docker : Utilisateurs non-root, privilèges minimaux
 
 
 Avec Docker inspect et Docker top, on vérifie les utilisateurs ayant les permissions pour chaque conteneur.
@@ -94,8 +103,9 @@ son code mais pas le réécrire, et les modifications concentrées sur le backen
 
 Idem frontend Nginx, on fait attention aux ports d'écoute et aux privilèges (processus maître).
 
+----------------------------------------------------------------------------------------------------------------
 
-2 - Healthchecks : Surveiller les trois services
+5 - Healthchecks : Surveiller les trois services
 
 
 On vérifie que les applications contenues dans chaque conteneur soit healthy pour différencier un conteneur qui tourne mais dont l'application est plantée.
@@ -114,8 +124,9 @@ PARTIES OPTIONELLES (POUR PLUS TARD)
 - Images Docker : Optimisation et versionnage
 - Sauvegardes MySQL : Backup et restauration
 
+----------------------------------------------------------------------------------------------------------------
 
-3 - CI/CD : Automatisation avec GitHub Actions
+6 - CI/CD : Automatisation avec GitHub Actions
 
 CI : 
 
@@ -128,4 +139,4 @@ Déclenchement à chaque push sur main et à chaque pull request vers main.
 -> Construction de l'image frontend.
 -> Verification d'execution correcte.
 
-4 - Déploiement cloud : AWS ou GCP
+7 - Déploiement cloud : AWS ou GCP
