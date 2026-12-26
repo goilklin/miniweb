@@ -13,7 +13,7 @@ Feuille de route globale :
 4 - Sécurité Docker : Utilisateurs non-root, privilèges minimaux
 5 - Healthchecks : Surveiller les trois services
 6 - CI/CD : Automatisation avec GitHub Actions
-7 - Déploiement cloud : AWS ou GCP
+7 - Déploiement cloud : AWS, GCP ou  Azure
 8 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
 
 ---------------------------------------------------------------------------------------------------------------
