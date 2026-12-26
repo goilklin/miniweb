@@ -134,6 +134,7 @@ Déclenchement à chaque push sur main et à chaque pull request vers main.
 -> Construction de l'image backend (et compilation Java).
 -> Construction de l'image frontend.
 -> Verification d'execution correcte.
+-> Publication automatique des images Docker sur GitHub Container Registry (GHCR)
 
 --> ### Avancement actuel du projet ### <--
 
