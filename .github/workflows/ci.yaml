@@ -57,6 +57,13 @@ jobs:
 
           echo "$response" | grep -q '"message"'
 
+      # Affichage des logs en cas d'échec
+      - name: Display containers logs on failure
+        if: failure()
+        run: |
+          docker compose ps
+          docker compose logs --no-color mysql backend frontend
+
       # Nettoyage après les tests
       - name: Stop application
         if: always()
