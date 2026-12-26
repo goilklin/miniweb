@@ -135,4 +135,6 @@ Déclenchement à chaque push sur main et à chaque pull request vers main.
 -> Construction de l'image frontend.
 -> Verification d'execution correcte.
 
+--> ### Avancement actuel du projet ### <--
+
 7 - Déploiement cloud : AWS ou GCP
