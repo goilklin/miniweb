@@ -14,7 +14,8 @@ Feuille de route globale :
 5 - Healthchecks : Surveiller les trois services
 6 - CI/CD : Automatisation avec GitHub Actions
 7 - Déploiement cloud : AWS, GCP ou  Azure
-8 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
+8 - Incorporation d'agents IA
+9 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
 
 ---------------------------------------------------------------------------------------------------------------
 
@@ -76,7 +77,8 @@ Rappel - feuille de route pour la suite :
 5 - Healthchecks : Surveiller les trois services
 6 - CI/CD : Automatisation avec GitHub Actions
 7 - Déploiement cloud : AWS ou GCP
-8 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
+8 - Incorporation d'agents IA
+9 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
 
 ----------------------------------------------------------------------------------------------------------------
 
@@ -135,7 +137,10 @@ Déclenchement à chaque push sur main et à chaque pull request vers main.
 -> Construction de l'image frontend.
 -> Verification d'execution correcte.
 -> Publication automatique des images Docker sur GitHub Container Registry (GHCR)
+-> Package public disponible sur github
 
+7 - Déploiement cloud : GCP
 --> ### Avancement actuel du projet ### <--
 
-7 - Déploiement cloud : AWS ou GCP
+8 - Incorporation d'agents IA
+9 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
