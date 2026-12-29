@@ -15,7 +15,7 @@ Feuille de route globale :
 6 - CI/CD : Automatisation avec GitHub Actions
 7 - Déploiement cloud : AWS, GCP ou  Azure
 8 - CD - Continuous development
-9 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
+9 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.) <- étape actuelle du projet
 
 ---------------------------------------------------------------------------------------------------------------
 
@@ -142,6 +142,7 @@ Déclenchement à chaque push sur main et à chaque pull request vers main.
 
 ----------------------------------------------------------------------------------------------------------------
 
+
 7 - Déploiement cloud : GCP
 
 Optimisation des coûts
@@ -152,8 +153,33 @@ machine choisie :
 - Système : Ubuntu Server 24.04 LTS
 - IP publique : 34.155.134.182
 
-8 - CD - Continuous development
+Configuration d'un environnement de production séparé (compose.prod.yaml) 
+
+
+----------------------------------------------------------------------------------------------------------------
+
+
+8 - CD : Continuous development
+
+- Sécurisation des connexions SSH avec OS Login et IAP.
+- Configuration de Workload Identity Federation (OIDC) entre GitHub Actions et GCP, sans clé de service permanente.
+- Création d'un compte de service dédié miniweb-deployer avec permissions.
+- Adaptation de Compose pour déployer des images Docker versionnées par SHA de commit.
+
+Pipeline GitHub Actions :
+
+a. Build : validation, construction et tests.
+
+b. Publish : publication des images backend et frontend sur GHCR.
+
+c. Deploy : authentification GCP, connexion SSH via IAP, récupération des images et mise à jour des conteneurs.
+
+-> Résultat : chaque push sur main déclenche automatiquement le déploiement de la nouvelle version sur GCP, sans interrompre ni réinitialiser la base MySQL.
+
+
+----------------------------------------------------------------------------------------------------------------
+
+
+9 - Amélioration du frontend et backend avec des frameworks (Spring Boot, Angular)
 
 --> ### Avancement actuel du projet ### <--
-
-9 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
