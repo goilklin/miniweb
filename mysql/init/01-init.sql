@@ -1,3 +1,4 @@
+SET NAMES utf8mb4;
 CREATE TABLE `reponses` (
     `id` INT NOT NULL AUTO_INCREMENT,
     `contenu` VARCHAR(255) COLLATE utf8mb4_unicode_ci NOT NULL,
