@@ -14,8 +14,9 @@ Feuille de route globale :
 5 - Healthchecks : Surveiller les trois services
 6 - CI/CD : Automatisation avec GitHub Actions
 7 - Déploiement cloud : AWS, GCP ou  Azure
-8 - Incorporation d'agents IA
-9 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
+8 - HTTPS et nom de domaine
+9 - CD - Continuous development
+10 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
 
 ---------------------------------------------------------------------------------------------------------------
 
@@ -144,5 +145,6 @@ Déclenchement à chaque push sur main et à chaque pull request vers main.
 Optimisation des coûts
 --> ### Avancement actuel du projet ### <--
 
-8 - Incorporation d'agents IA
-9 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
+8 - HTTPS et nom de domaine
+9 - CD - Continuous development
+10 - Amélioration du frontend et backend avec des frameworks (Spring Boot, React, Angular, Vue, etc.)
