@@ -1,6 +1,6 @@
-name: Miniweb CI
 
-# Déclenchement du workflow
+name: Miniweb CI/CD
+
 on:
   push:
     branches:
@@ -9,10 +9,8 @@ on:
     branches:
       - main
 
-# Permissions minimales nécessaires
 permissions:
   contents: read
-  packages: write
 
 jobs:
   build:
@@ -20,52 +18,40 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Récupération du dépôt
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # Utilisation de variables fictives pour la CI
       - name: Prepare environment
         run: cp .env.example .env
 
-      # Vérification de la configuration Compose
       - name: Validate Docker Compose
         run: docker compose config --quiet
 
-      # Construction des images Docker
       - name: Build Docker images
         run: docker compose build backend frontend
 
-      # Création du volume externe sur le runner CI
       - name: Create CI database volume
         run: docker volume create minimweb-mysql-data
 
-      # Démarrage des trois services
       - name: Start application
         run: docker compose up -d --wait --wait-timeout 120
 
-      # Tests HTTP du frontend et de l'API
       - name: Test application
         run: |
           echo "=== Test du frontend ==="
           curl --fail http://localhost:8000/
-
           echo
           echo "=== Test de l'API ==="
           response=$(curl --fail http://localhost:8000/api/reponse)
-
           echo "$response"
-
           echo "$response" | grep -q '"message"'
 
-      # Affichage des logs en cas d'échec
       - name: Display containers logs on failure
         if: failure()
         run: |
           docker compose ps
           docker compose logs --no-color mysql backend frontend
 
-      # Nettoyage après les tests
       - name: Stop application
         if: always()
         run: docker compose down
@@ -73,23 +59,20 @@ jobs:
   publish:
     name: Publish Docker images
     runs-on: ubuntu-latest
-
-    # Attendre la réussite du job build
     needs: build
-
-    # Publier uniquement après un push sur main (on empêche la publication depuis une PR)
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
+    permissions:
+      contents: read
+      packages: write
+
     steps:
-      # Récupération du dépôt
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # Préparation de Docker Buildx
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      # Authentification auprès de GHCR
       - name: Login to GitHub Container Registry
         uses: docker/login-action@v3
         with:
@@ -97,7 +80,6 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # Publication de l'image backend
       - name: Build and push backend
         uses: docker/build-push-action@v6
         with:
@@ -108,7 +90,6 @@ jobs:
             ghcr.io/goilklin/miniweb-backend:latest
             ghcr.io/goilklin/miniweb-backend:${{ github.sha }}
 
-      # Publication de l'image frontend
       - name: Build and push frontend
         uses: docker/build-push-action@v6
         with:
@@ -118,3 +99,39 @@ jobs:
           tags: |
             ghcr.io/goilklin/miniweb-frontend:latest
             ghcr.io/goilklin/miniweb-frontend:${{ github.sha }}
+
+  deploy:
+    name: Deploy to GCP
+    runs-on: ubuntu-latest
+    needs: publish
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: miniweb-deployer@project-1db24849-6bab-4abb-a88.iam.gserviceaccount.com
+
+      - name: Set up Google Cloud CLI
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+
+      - name: Deploy application
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+        run: |
+          gcloud compute ssh miniweb-vm \
+            --project="$GCP_PROJECT_ID" \
+            --zone=europe-west9-a \
+            --tunnel-through-iap \
+            --quiet \
+            --command="cd /opt/miniweb && \
+              sudo env IMAGE_TAG=${GITHUB_SHA} docker compose -f compose.prod.yaml pull backend frontend && \
+              sudo env IMAGE_TAG=${GITHUB_SHA} docker compose -f compose.prod.yaml up -d --no-deps --wait backend frontend && \
+              sudo docker compose -f compose.prod.yaml ps"
