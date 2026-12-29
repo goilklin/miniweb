@@ -182,4 +182,6 @@ c. Deploy : authentification GCP, connexion SSH via IAP, récupération des imag
 
 9 - Amélioration du frontend et backend avec des frameworks (Spring Boot, Angular)
 
+Migration et modernisation du frontend vers Angular :
+
 --> ### Avancement actuel du projet ### <--
