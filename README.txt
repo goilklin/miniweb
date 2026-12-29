@@ -139,9 +139,7 @@ Déclenchement à chaque push sur main et à chaque pull request vers main.
 -> Publication automatique des images Docker sur GitHub Container Registry (GHCR)
 -> Package public disponible sur github
 
-
 ----------------------------------------------------------------------------------------------------------------
-
 
 7 - Déploiement cloud : GCP
 
@@ -155,9 +153,7 @@ machine choisie :
 
 Configuration d'un environnement de production séparé (compose.prod.yaml) 
 
-
 ----------------------------------------------------------------------------------------------------------------
-
 
 8 - CD : Continuous development
 
@@ -176,9 +172,7 @@ c. Deploy : authentification GCP, connexion SSH via IAP, récupération des imag
 
 -> Résultat : chaque push sur main déclenche automatiquement le déploiement de la nouvelle version sur GCP, sans interrompre ni réinitialiser la base MySQL.
 
-
 ----------------------------------------------------------------------------------------------------------------
-
 
 9 - Amélioration du frontend et backend avec des frameworks (Spring Boot, Angular)
 
