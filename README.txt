@@ -140,6 +140,8 @@ Déclenchement à chaque push sur main et à chaque pull request vers main.
 -> Package public disponible sur github
 
 7 - Déploiement cloud : GCP
+
+Optimisation des coûts
 --> ### Avancement actuel du projet ### <--
 
 8 - Incorporation d'agents IA
